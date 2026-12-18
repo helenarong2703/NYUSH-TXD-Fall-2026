@@ -1,7 +1,6 @@
 {
   "TXD": "Trust Experience Design (TXD) studies how trust is produced, delegated, verified, governed, and experienced as autonomous AI agents take on work humans used to do. As AI agents fill roles in healthcare, entertainment, governance, and everyday services, we need new protocols to coordinate, verify, and hold them accountable.",
-  "TXG": "A Trust Experience Glitch is the moment when accumulated trust meets unexpected behavior, a visible misalignment between what a system signals about trustworthiness and what users perceive, expect, or experience. We discover a design opportunity from a moment of glitch.",
-  "TXG2": "The gap between what the law imagines and what the technology does.",
+  "TXG": "We discover a design opportunity from a moment of glitch. A Trust Experience Glitch is the moment when accumulated trust meets unexpected behavior, a visible misalignment between what a system signals about trustworthiness and what users perceive, expect, or experience.",
   "BRIEF": "For the final project, students design and prototype a new trust protocol for AI-mediated futures. Projects take conceptual and speculative forms, each articulating how trust is produced, delegated, verified, governed, and experienced.",
   "QUESTIONS": [
     [

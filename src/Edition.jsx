@@ -53,9 +53,7 @@ function Course() {
     <div><h2>What is TXD?</h2><p>{course.TXD}</p>
       <p className="ed-autonomy">{course.autonomy}</p>
     </div>
-    <div><h2>What is TXG?</h2><p>{course.TXG}</p>
-      <p className="ed-gap">{course.TXG2}</p>
-    </div>
+    <div><h2>What is TXG?</h2><p>{course.TXG}</p></div>
     <div><h2>Final Project</h2><p>{course.BRIEF}</p>
       <button className="ed-questions" aria-expanded={questions} aria-controls="ed-prompts" onClick={()=>expand(!questions)}>{questions?'Close questions':'Four guiding questions'} <Icon name={questions?'less':'more'} size={16}/></button>
     </div>

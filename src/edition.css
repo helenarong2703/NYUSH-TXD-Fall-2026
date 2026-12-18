@@ -210,7 +210,6 @@
 .ed-intro p{font-size:clamp(15px,1.12vw,17px);line-height:1.45;color:#dadcdd;letter-spacing:-.008em;text-wrap:pretty}
 .ed-intro p.ed-autonomy{margin-top:10px;color:var(--paper);font-size:clamp(16px,1.23vw,19px);font-weight:600;line-height:1.36;letter-spacing:-.021em;text-wrap:balance}
 @media (width<=340px),(980px<width<=1024px){.ed-intro p.ed-autonomy{font-size:15px}}
-.ed-intro p.ed-gap{margin-top:10px;font-style:italic;color:#bdbfc0}
 .ed-intro button.ed-questions{display:flex;align-items:center;gap:12px;font:13px var(--mono);color:var(--signal);margin-top:4px}
 .ed-intro .ed-questions:hover{text-decoration:underline;text-underline-offset:4px}
 .ed-intro ol:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;grid-column:1/-1;list-style:none;padding-top:22px;border-top:1px dashed #434646;margin-top:22px}
