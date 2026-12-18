@@ -1,0 +1,1173 @@
+[
+  {
+    "id": "delivery-grid",
+    "order": 1,
+    "title": "AI Delivery Grid",
+    "subtitle": "City AI Supervisor Grid",
+    "summary": "AI Delivery Grid imagines a near-future Shanghai in which sidewalk delivery robots from competing companies share the same narrow pavements as people. Even when individual delivery robots operate safely, problems arise when different companies' fleets plan independently. Robots can meet, get stuck, and block pedestrians, with no shared system to decide who should move first. To address this, the team designed the City AI Supervisor Grid, a city-run system that robots register with. It predicts potential conflicts and instructs robots when to wait, proceed, or reroute, while explaining its decisions and sharing obstacle reports across companies.",
+    "tags": [
+      "multi-agent coordination",
+      "sidewalk delivery robots",
+      "protocol governance",
+      "shared public space",
+      "second-order effects",
+      "Unity simulation"
+    ],
+    "students": [
+      "Brayan Abad",
+      "Lee Zhong",
+      "Ella Chuang",
+      "Azure Brown"
+    ],
+    "hero": "fall/delivery-grid/hero-delivery-grid.webp",
+    "loopAlt": "A blue delivery robot crosses the street and joins pedestrians on a simulated Shanghai sidewalk.",
+    "loop": "fall/delivery-grid/preview.gif",
+    "still": "fall/delivery-grid/poster.jpg",
+    "links": [
+      {
+        "label": "Play the simulation",
+        "url": "https://justbrayan.github.io/city-ai-supervisor-grid/play/"
+      },
+      {
+        "label": "Project site",
+        "url": "https://justbrayan.github.io/city-ai-supervisor-grid/"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/justbrayan/city-ai-supervisor-grid"
+      }
+    ],
+    "access": "The simulation uses a desktop keyboard and mouse.",
+    "excerpt": "AI Delivery Grid imagines a near-future Shanghai in which sidewalk delivery robots from competing companies share the same narrow pavements as people.",
+    "heroAlt": "Street-level view of the simulated West Nanjing Road: pedestrians on a crosswalk and blue delivery robots on the pavement.",
+    "detail": {
+      "scenario": "Near future · West Nanjing Road, Shanghai",
+      "tagline": "Who moves first?",
+      "grounding": [
+        "Rong & Hu: Trust Experience Design",
+        "Hu, Chua & Rong: Protocol Futuring (drift, jam, ossification)",
+        "Lessig: code is law",
+        "Bodó: mediated trust",
+        "Hu, Rong & Tay: governing decentralized AI",
+        "Ostrom: governing the commons"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "It is a weekday evening on a side street off West Nanjing Road. The dinner rush has started. A Meituan robot leaves a noodle shop with an order, and its planner picks the shortest path, which meets a certain intersection. At the same moment, an Ele.me robot is assigned a path that approaches the same intersection at the same time. Neither robot knows the other exists, since each robot only reports to its own company. Behind one of them, a woman in a wheelchair is waiting to get through."
+          ],
+          "figures": [
+            {
+              "caption": "Actors and Delegation (earlier version)",
+              "alt": "Actor map with the City AI Supervisor Grid in the centre. Two delivery companies register routes and share status with it. City authorities receive reports, operators and inspectors view data and issue instructions, and field staff resolve problems on site. A Public Security box receives alerts and a Public Map and Information box serves people on the street.",
+              "src": "fall/delivery-grid/actors-and-delegation.webp"
+            }
+          ]
+        },
+        {
+          "heading": "The glitch",
+          "paragraphs": [
+            "After a few seconds, one moves forward slightly, detects the other robot, and stops again. The other does the same. This stop-and-go cycle continues, leaving both robots stuck in a standoff. The woman is now blocked from continuing. Neither robot communicates what it intends to do, how long it expects to be stopped, or whether it is waiting for the other robot to move.",
+            "What makes this a trust experience glitch is that neither robot necessarily has a problem on its own. Each may be functioning as designed, detecting an obstacle and stopping to avoid a collision. The failure happens between the two systems because they have no shared way of communicating their intentions or deciding who should give way."
+          ],
+          "figures": [
+            {
+              "caption": "The Glitch Before the Protocol",
+              "alt": "Diagram titled 'The Glitch: Before the Protocol'. Five steps run across (plan alone, enter the lane, meet in intersection, standoff, afterwards) for five actors down the side (Meituan robot, Ele.me robot, person on the sidewalk, companies, city). Both robots stop and advance in turn while the person on the sidewalk gets no explanation.",
+              "src": "fall/delivery-grid/glitch-before-the-protocol.webp"
+            }
+          ]
+        }
+      ],
+      "protocol": {
+        "name": "City AI Supervisor Grid",
+        "premise": "What the current scenario is missing is a shared layer that coordinates robots across companies, explains its decisions in public, and hands problems to people when machines cannot solve them.",
+        "loop": [
+          "Register: Before entering a shared lane, robots must register their planned routes with the Grid. Only registered robots receive access to shared lanes.",
+          "Decide who yields: It decides who yields based on which robot loses less by waiting and whether a company has recently given way, rather than simply prioritizing whoever registered first.",
+          "Share obstacles: The Grid marks the area as blocked and reroutes approaching robots from all companies.",
+          "Check compliance: Rather than trusting its acknowledgement, the Grid checks its actual movement, flags non-compliance, and records the violation against its company.",
+          "Hand over to people: the Grid can identify and report problems, but dispatching a person remains a human decision.",
+          "Keep the record: route registrations, instructions, acknowledgements, and incidents are recorded in a timestamped log and each robot's history."
+        ],
+        "rule": "Pedestrians always have the right of way, a rule that remains in place even when the protocol is turned off.",
+        "enforcement": "The protocol is governed by rules written into it rather than by a dispatcher's discretion: cost-based yielding, the 9-second claim window, the fairness ledger, the privacy boundary, and a human-only decision to send people.",
+        "diagrams": [
+          {
+            "caption": "System Diagram",
+            "alt": "System diagram in three columns: before, during and after. Companies dispatch robots, robots register routes with the City AI Supervisor Grid, the Grid sends hold, go and reroute instructions and checks that they are followed, and incidents escalate to a human operator who can request a recovery technician. A dashed line shows that only anonymous crowd levels pass from pedestrians to the Grid.",
+            "src": "fall/delivery-grid/system-diagram.webp"
+          },
+          {
+            "caption": "Incident and Recovery, the Escalation Path",
+            "alt": "Diagram titled 'Incident and Recovery: the Escalation Path' in three stages. Detect and confirm: the robot reports it was knocked over and nearby robots confirm. Human decision: the operator reviews and requests assistance, and the company confirms. Recover and verify: a technician repairs the robot and the operator checks the result.",
+            "src": "fall/delivery-grid/escalation-path.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, the street: Free Roam, a robot's status label at eye level",
+          "alt": "First-person view on the sidewalk: a blue delivery robot with the label 'E-02 · DELIVERING' at eye level, and a small street map in the corner.",
+          "src": "fall/delivery-grid/walkthrough-1-free-roam.jpg"
+        },
+        {
+          "caption": "Step 2, the Grid's view: the Protocol Grid and the City Grid Console",
+          "alt": "Dark map of the street network with robot positions and routes, beside the City Grid Console panel.",
+          "src": "fall/delivery-grid/walkthrough-2-protocol-grid.jpg"
+        },
+        {
+          "caption": "Step 3, sudden accidents: incident and recovery",
+          "alt": "Map view of an incident: robot E-05 knocked over, with its status card and the console showing recovery in progress.",
+          "src": "fall/delivery-grid/walkthrough-3-incident-and-recovery.webp"
+        },
+        {
+          "caption": "Step 4, Protocol Tests: the narrow lane conflict test",
+          "alt": "Protocol test 'Narrow lane conflict': two robots at a one-robot lane, with the instruction to hold and the reason for it.",
+          "src": "fall/delivery-grid/walkthrough-4-narrow-lane-test.webp"
+        },
+        {
+          "caption": "Step 5, the inspector's own city: the Sandbox",
+          "alt": "First-person street view with the Sandbox panel open, listing robots and events the player can start.",
+          "src": "fall/delivery-grid/walkthrough-5-sandbox.jpg"
+        }
+      ],
+      "more": [],
+      "gallery": [
+        {
+          "caption": "Earlier hero image: the 2D prototype",
+          "alt": "Top-down 2D view of a street with a crosswalk and a bike lane. Blue and yellow delivery robots are labelled E-08 to E-10 and M-10, M-11, and one robot has an 'Inspect' prompt beside it.",
+          "src": "fall/delivery-grid/earlier-hero-2d-prototype.webp"
+        },
+        {
+          "caption": "Free Roam with an incident notice",
+          "alt": "First-person street view with a blue delivery robot labelled 'E-02 · DELIVERING' and a notice at the top of the screen: new incident, a robot knocked over.",
+          "src": "fall/delivery-grid/screen-free-roam-incident-notice.webp"
+        },
+        {
+          "caption": "The Protocol Grid with the map legend open",
+          "alt": "Dark map of the street network with robot positions and routes, and the map legend open on the left listing the symbols for robots, incidents, routes and pedestrian activity.",
+          "src": "fall/delivery-grid/screen-protocol-grid-map-legend.webp"
+        },
+        {
+          "caption": "The Sandbox: starting events",
+          "alt": "First-person view of a park beside the street with the Sandbox panel open on its Events tab, listing incidents the player can start, such as a pedestrian surge or a robot knocked over.",
+          "src": "fall/delivery-grid/screen-sandbox-events.webp"
+        }
+      ],
+      "diagrams": [
+        "fall/delivery-grid/actors-and-delegation.webp",
+        "fall/delivery-grid/glitch-before-the-protocol.webp",
+        "fall/delivery-grid/system-diagram.webp",
+        "fall/delivery-grid/escalation-path.webp"
+      ],
+      "video": {
+        "src": "fall/delivery-grid/demo.mp4",
+        "duration": "5:14",
+        "sound": false
+      }
+    }
+  },
+  {
+    "id": "fred",
+    "order": 2,
+    "title": "Fred",
+    "subtitle": "Fred saves the original, so the user can get it back without losing the rest of the edit.",
+    "summary": "Someone who asks an AI to organize their footage would probably open a couple of folders to see how it sorted everything. They are unlikely to count how many takes there were before and after, so if the AI got rid of one they might only find out when the editor asked for it. The team built Fred, a Mac app that works alongside Claude Code or Codex, to save local copies as the agent works, show the user what changed and let them put an individual file back. In the browser demo, visitors try it as the person responsible for sending the footage to the editor. Fred saves the original, so the user can get it back without losing the rest of the edit. The user still has to decide whether the footage is ready to send.",
+    "tags": [
+      "File recovery",
+      "AI Counter-agent",
+      "video production",
+      "File Snapshots",
+      "Workflow recovery"
+    ],
+    "students": [
+      "Arinchai Boonchan",
+      "Yiru Poltanawasit"
+    ],
+    "hero": "fall/fred/hero-fred.webp",
+    "loopAlt": "A click on Put back restores the original file in Fred, and the test video plays again.",
+    "loop": "fall/fred/preview.gif",
+    "still": "fall/fred/poster.jpg",
+    "links": [
+      {
+        "label": "Try Fred",
+        "url": "https://www.melboonchan.com/fred/demo"
+      },
+      {
+        "label": "Project site",
+        "url": "https://www.melboonchan.com/fred"
+      }
+    ],
+    "excerpt": "The team built Fred, a Mac app that works alongside Claude Code or Codex, to save local copies as the agent works, show the user what changed and let them put an individual file back.",
+    "heroAlt": "Dark title card. On the left, the Fred shield logo, the name Fred and the lines 'Let your AI work freely. See every change. Undo any mistake.' On the right, an AI Assistant message 'Done! Shoot67 is organized into scene folders.' above the Fred window, which lists 3 files to check with a highlighted Put back button beside Shoot67_S04_T02.mov.",
+    "detail": {
+      "scenario": "2030 · Northwind Studio, a fictional production studio",
+      "grounding": [
+        "Rong: Protocol Watch lecture (AI Agent Glitch)",
+        "Rong & Hu: Trust Experience Design",
+        "Yang et al.: the agentic web, what an agent can do on a person's behalf",
+        "Galloway: protocol as a way of exercising control",
+        "Bodó: mediated trust",
+        "Hu et al.: Protocol Futuring (drift, jam, ossification)"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "Northwind is a fictional production studio. Jordan, the producer, needs the footage from Shoot67 ready for Mai, the editor. The user plays the coordinator. The studio lets the coordinator use a working agent like Claude Code or Codex on their Mac. The coordinator can type a request in a chat and the agent can make folders, move clips, run an editing tool and replace files without asking the coordinator to do each step.",
+            "In one task the coordinator organizes the footage by scene. In another, the coordinator needs to take ten seconds off the beginning of an interview. Both sound like fairly straightforward things to give an agent. They are also different enough that the same rule would get in the way. In the first case it would be a concern if the contents of a clip changed at all. In the second it would be a concern if they did not.",
+            "Jordan decides what the studio needs and the coordinator decides what to hand over. The agent can pick how to do the work. Mai knows why she needs a particular take, even though she was never part of the coordinator’s conversation with the agent."
+          ],
+          "figures": []
+        },
+        {
+          "heading": "The glitch",
+          "paragraphs": [
+            "Earlier in the semester, one of the designers had Claude Code replace a PDF. The text was still there, but the designer’s highlights and comments were gone. The designer had spent time reading it and working out what to come back to. Another copy of the reading could have been downloaded easily. What could not be downloaded again was the work done on it.",
+            "The designer’s first thought was to ask Claude to undo it. Asked to do so, Claude highlighted parts of the reading again. Someone who did not remember what had been highlighted would probably have thought it worked. Once there was a snapshot, Claude could restore the earlier file. The designer had not thought about where the original was supposed to come from when asking for it back.",
+            "The designer would have said yes if Claude had asked whether it could replace the PDF, and would have been confused if it had asked whether it could get rid of all the notes. That gap between what the designer thought had been agreed to and what the agent actually did is what the class called an AI Agent Glitch (Rong)."
+          ],
+          "figures": [
+            {
+              "caption": "The PDF glitch: the original copy, the file after Claude replaced it, and the file after Claude was asked to undo it",
+              "alt": "Three drawn pages side by side. 'My copy' has yellow highlights and two blue comment bubbles. 'After Claude replaced it' has the same text with nothing added. 'After I asked it to undo' has yellow highlights again, in different places.",
+              "src": "fall/fred/glitch-pdf-annotations.webp"
+            }
+          ]
+        }
+      ],
+      "protocol": {
+        "name": "Fred",
+        "premise": "A person who asks an agent to trim the interview is going to let it edit the file. So where in that process does the person still have a say? Here the idea of a protocol as a way of exercising control is useful (Galloway, ch. 1). Having Fred save a copy before the edit means the person can make that decision again after seeing what happened.",
+        "loop": [
+          "Connect: For the Mac prototype the team presented, the user chooses a folder and connects their agent. Codex also asks the user to approve the hooks. Without that approval Fred will not see the session.",
+          "Starting copy: Fred tries to save a starting copy of the folder. On Apple’s APFS file system the two copies can share space until one changes.",
+          "Let routine edits through: Fred lets routine edits go through, including moves, overwrites and deletions. Around each step it tries to save versions and checks what changed on disk.",
+          "Stop a few actions: It stops a few actions, including recognized attempts to send secrets or interfere with its copies.",
+          "Compare and explain: The team called the part that can copy and compare files without a model the Floor. The class build also had an optional Brain, a second AI that could help explain what looked odd.",
+          "Review and put back: If the change was intentional, the user can leave it alone. Otherwise the user can look through saved versions, check the path and put one back.",
+          "Undo a restore: When Fred saves the version being replaced, the user can undo the restore as well."
+        ],
+        "rule": "Fred gets to keep a record and flag changes. It doesn’t get to decide which take is expendable or whether Mai should start editing.",
+        "enforcement": "A hook is a point where the working agent calls another program as part of doing something. Fred uses those calls to look at the files before and after a step. That timing was the biggest difference between what the team could build and what the designer had tried to do by asking Claude to undo the PDF afterward.",
+        "diagrams": [
+          {
+            "caption": "System diagram: people, the coordinator's Mac and the AI provider, with notes on permission, custody, privacy and handoff",
+            "alt": "System diagram in three bands. 'Northwind Studio · people decide' holds Jordan, the Coordinator and Mai. 'The coordinator's Mac' holds the Working agent, the Shoot67 folder, Fred and its Saved versions. 'AI provider' holds the Language model. Ten numbered arrows run from Jordan asking to Fred restoring a file, and four lettered notes explain Permission, Custody, Privacy and Handoff.",
+            "src": "fall/fred/system-diagram.webp"
+          },
+          {
+            "caption": "Sequence diagram: actors, signals and decision points",
+            "alt": "Sequence diagram with five lanes: Jordan (Producer), You (Coordinator), Working agent (Claude Code or Codex), Fred (Runs on your Mac) and Mai (Editor). Arrows run from 'Asks for a shorter clip' to 'The original is back, and the trim is kept too'. Four yellow boxes mark decision points: 'What am I handing over?', 'Sending secrets or touching Fred's copies?', 'Does this look right?' and 'Can I use this?'.",
+            "src": "fall/fred/sequence-diagram.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, “Would you send it?”",
+          "alt": "Simulated desktop labelled 'PRACTICE: link demo · simulated files'. A Files window lists the Shoot67 folder, a Studio Chat window has a 'Send to Mai' button for interview.mov, and an AI Assistant window ends with 'Done: interview.mov now starts 10 seconds later.' Three numbered notes below point to the assistant's message, the send button and the clip in the file list.",
+          "src": "fall/fred/walkthrough-1-would-you-send-it.webp"
+        },
+        {
+          "caption": "Step 2, two days later",
+          "alt": "A video player shows interview.mov as colour bars with the status 'Playing · no sound track'. Below it, a chat message from Mai says the interview in the teaser has no sound. Beside them the Fred window shows 1 file to check, a Put back button and a list of 3 things that were not checked. Four numbered notes explain each part.",
+          "src": "fall/fred/walkthrough-2-two-days-later.webp"
+        },
+        {
+          "caption": "Step 3, put back",
+          "alt": "Three numbered steps. 1, 'Choose the one file': the Fred row for interview.mov with a Put back button. 2, 'The copy from before the trim returns': the same row with a green tick. 3, 'Listen before you reply': the video player with the status 'Playing · sound on'.",
+          "src": "fall/fred/walkthrough-3-put-back.webp"
+        }
+      ],
+      "more": [
+        {
+          "caption": "Two requests and what went wrong in each: \"Organize the folder\" and \"Cut the first ten seconds\"",
+          "alt": "Two panels. Left, \"Organize the folder\": Scene 04 with clip S04_T01.mov kept and S04_T02.mov struck out, and three rows headed Should change, Shouldn't change and What went wrong (Take 2 was deleted as a duplicate). Right, \"Cut the first ten seconds\": the clip that was asked for has picture and sound, the clip that came back has picture and an empty sound track.",
+          "src": "fall/fred/two-requests-what-went-wrong.webp"
+        },
+        {
+          "caption": "The recovery, step by step: what each actor does, sees and trusts",
+          "alt": "Table with five columns: 1 Before the edit (Fred), 2 The edit (Working agent), 3 The handoff (Coordinator), 4 Two days later (Mai, editor), 5 The recovery (Coordinator). Rows say what each one does, sees and trusts. Two waveform rows show the clip losing its sound at step 2 and getting it back at step 5, while Fred's copy keeps its sound in every column.",
+          "src": "fall/fred/recovery-step-by-step.webp"
+        },
+        {
+          "caption": "Second-order effects: Drift, Jam, Ossification",
+          "alt": "Three small diagrams. 'Drift': files move from 'Folder Fred watches' to 'Somewhere else'. 'Jam': three senders with five clips each all point to Mai. 'Ossification': a handoff form with two ticked boxes and, outside them, the question 'Did they agree to this use?'.",
+          "src": "fall/fred/second-order-drift-jam-ossification.webp"
+        },
+        {
+          "caption": "What stays on the Mac and what goes to the working AI",
+          "alt": "Two lists separated by a dashed line marked 'leaves the Mac'. 'Stays on the Mac': every saved version and the event log for each folder. 'Goes to the working AI': the prompt and final response, file names, descriptions of each step, Fred's notes about the folder and what changed in a video.",
+          "src": "fall/fred/privacy-what-leaves-the-mac.webp"
+        },
+        {
+          "caption": "The glitch in the interview task, step by step (media folder only; the documentation does not show it)",
+          "alt": "Table with five columns: 1 Asks (Jordan, producer), 2 Delegates (Coordinator), 3 Edits (Working agent), 4 Sends (Coordinator), 5 Two days later (Mai, editor). Rows say what each one does, sees and trusts. The bottom row shows the sound in the clip present in steps 1 and 2 and gone from step 3 on.",
+          "src": "fall/fred/glitch-interview-step-by-step.webp"
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Four versions of the browser practice: First, Next, Before the class test, Now",
+          "alt": "Four cropped screens in a row. 'First': a web page you click through. 'Next': a desktop, with windows you open yourself. 'Before the class test': a checklist with all 13 steps showing. 'Now': the version online, one step at a time.",
+          "src": "fall/fred/process-02-practice-versions.webp"
+        },
+        {
+          "caption": "Own playtest, before and after: where the Fred window opens",
+          "alt": "Two screens of the simulated desktop. 'Before': the Fred window opens on top of the video player. 'After': the Fred window opens beside the player, so both can be seen.",
+          "src": "fall/fred/process-03-own-playtest.webp"
+        },
+        {
+          "caption": "Changes after the class test: Too long, Hard to follow, Fred felt crowded",
+          "alt": "Three columns of before and after crops. 'Too long': a checklist of 13 steps becomes the single step you are on. 'Hard to follow': a terminal-style log becomes one sentence per step with a Show details link. 'Fred felt crowded': a text-heavy first window becomes a dark window with the file to check and a Put back button at the top.",
+          "src": "fall/fred/process-05-class-test-changes.webp"
+        },
+        {
+          "caption": "Nine rounds of the Fred window, with word counts",
+          "alt": "Nine thumbnails of the Fred window numbered 1 to 9. Each has a word count, from about 200 words in round 1 down to 15 in round 6 and 36 in round 9, and a short note on what changed. Round 9 is outlined in yellow.",
+          "src": "fall/fred/process-04-nine-window-rounds.webp"
+        },
+        {
+          "caption": "From proposal to prototype: Stop it and ask, Ask three questions first, Choose what gets flagged",
+          "alt": "Three panels. 'Proposal': a quoted message in which the agent is stopped before deleting Scene 4, Take 2. 'First playable version': three questions, each answered No, Ask me first or Yes. 'Practice version now': three kinds of change, each set to Warn me, Tell me or Fine.",
+          "src": "fall/fred/process-01-proposal-to-prototype.webp"
+        },
+        {
+          "caption": "Class prototype and latest Mac interface: \"Changed\" and \"Lost its sound\"",
+          "alt": "Two Fred windows side by side. In the class prototype the row for interview.mov is labelled 'Changed'. In the latest Mac interface the same row is labelled 'Lost its sound'.",
+          "src": "fall/fred/process-06-mac-window.webp"
+        },
+        {
+          "caption": "Memory: \"Fine\" settles today, remembering it is separate (annotated demo screens)",
+          "alt": "Two annotated crops of the Fred window. In the first, under 'Next time', the question 'Don't warn if cache is removed?' has Remember and Skip buttons. In the second, the Memory list shows 'OK to remove cache' with an Undo button, and a waiting item about camera takes with Remember and Drop buttons.",
+          "src": "fall/fred/memory-annotated.webp"
+        },
+        {
+          "caption": "Demo screen 1: ready to send",
+          "alt": "Simulated desktop with three windows: a text viewer showing shot_list.csv, Studio Chat with Mai and a 'Send to Mai' button for interview.mov, and the AI Assistant, which reports 'Done: interview.mov now starts 10 seconds later.'",
+          "src": "fall/fred/screenshot-01-ready-to-send.webp"
+        },
+        {
+          "caption": "Demo screen 2: Mai writes back",
+          "alt": "The same desktop after the clip is sent. In Studio Chat, Mai's message reads 'Hey! The interview in the teaser has no sound at all?'",
+          "src": "fall/fred/screenshot-02-mai-writes-back.webp"
+        },
+        {
+          "caption": "Demo screen 3: no sound",
+          "alt": "The video player shows interview.mov as colour bars with the status 'Playing · no sound track'. Mai's message is still open in the chat below.",
+          "src": "fall/fred/screenshot-03-no-sound.webp"
+        },
+        {
+          "caption": "Demo screen 4: Fred kept the original",
+          "alt": "The Fred window is open beside the video player. It shows 1 file to check, 'interview.mov trimmed in place (full saved)', a Put back button and the line 'Put back the full copy. The trimmed one stays saved.'",
+          "src": "fall/fred/screenshot-04-fred-kept-the-original.webp"
+        },
+        {
+          "caption": "Demo screen 5: sound is back",
+          "alt": "The video player shows 'Playing · sound on' with a green level meter. The Fred window shows 'All set' beside interview.mov and a notice titled 'Listen as long as you like'.",
+          "src": "fall/fred/screenshot-05-sound-is-back.webp"
+        },
+        {
+          "caption": "Demo screen 6: folder organized, what changed",
+          "alt": "The Files window shows Shoot67 sorted into B-roll and Scene 01 to Scene 04 folders, and Jordan's chat message asks for the folder to be organized. The Fred window lists 3 files to check: Shoot67_S04_T02.mov removed, shot_list.csv changed and cache removed.",
+          "src": "fall/fred/screenshot-06-folder-organized-what-changed.webp"
+        },
+        {
+          "caption": "Demo screen 7: take put back",
+          "alt": "The same desktop after the take is restored. Fred shows 2 files to check, a tick beside Shoot67_S04_T02.mov and a notice 'Put back Shoot67_S04_T02.mov. What was there is kept too.'",
+          "src": "fall/fred/screenshot-07-take-put-back.webp"
+        },
+        {
+          "caption": "First and current Fred window, before and after (media folder only)",
+          "alt": "Two dark Fred windows with six numbered notes. 'Before': totals and a sentence come before any file, the cache is listed first and the missing take second. 'After': '3 to check' comes first, with the missing take at the top and a Put back button on it.",
+          "src": "fall/fred/process-07-first-and-current-window.webp"
+        },
+        {
+          "caption": "The Shoot67 folder before and after the agent organized it (media folder only)",
+          "alt": "Two Files windows for the Shoot67 folder. 'Before': everything in one folder, 16 items. 'After': sorted by scene into five folders. A red note below says Scene 04 went from two takes to one, the cache folder is gone and the shot list was rewritten.",
+          "src": "fall/fred/process-08-folder-before-and-after.webp"
+        },
+        {
+          "caption": "Fred window, version 1 of 9",
+          "alt": "Dark Fred window with a long summary: 'Fred's comparison' totals, a line marked Guess, and three cards marked Fact, each with 'Put it back', 'Every copy' and 'That was fine' options and a suggestion to remember that removing the cache is expected.",
+          "src": "fall/fred/window-v1.webp"
+        },
+        {
+          "caption": "Fred window, version 2 of 9",
+          "alt": "Fred window with the headline 'Clips sorted, but Scene 4 Take 2 was deleted', five count tiles, and a 'Needs a look' list of three files with one Put back button on the first row.",
+          "src": "fall/fred/window-v2.webp"
+        },
+        {
+          "caption": "Fred window, version 3 of 9",
+          "alt": "Fred window in which the row for Day3_S04_T02.mov is open, with the line 'Probably mistaken for Take 1' and Put back and It's fine buttons. The other rows are closed.",
+          "src": "fall/fred/window-v3.webp"
+        },
+        {
+          "caption": "Fred window, version 4 of 9",
+          "alt": "Fred window with three groups headed To check, Heads up and Looks right. Each row has a file name and a short reason.",
+          "src": "fall/fred/window-v4.webp"
+        },
+        {
+          "caption": "Fred window, version 5 of 9",
+          "alt": "Fred window reduced to '3 to check', one open row with Put back and It's fine buttons, and three more rows with names only.",
+          "src": "fall/fred/window-v5.webp"
+        },
+        {
+          "caption": "Fred window, version 6 of 9",
+          "alt": "Fred window with small pictures of each file, a large preview of the deleted take beside an empty frame with a bin icon, and tabs shown as icons.",
+          "src": "fall/fred/window-v6.webp"
+        },
+        {
+          "caption": "Fred window, version 7 of 9",
+          "alt": "Fred window with task tabs Organize, Teaser and Editor zip. Three rows show before and after thumbnails, a label (Deleted or Rewritten) and a Put back button on every row.",
+          "src": "fall/fred/window-v7.webp"
+        },
+        {
+          "caption": "Fred window, version 8 of 9",
+          "alt": "Fred window with '3 to check', a strip of coloured marks and '9 moved', one expanded row for the deleted take and two single-line rows.",
+          "src": "fall/fred/window-v8.webp"
+        },
+        {
+          "caption": "Fred window, version 9 of 9 (the one the team built from)",
+          "alt": "Fred window with task tabs, five count tiles, '3 to check' and three single-line rows, each with a status label and a Put back button.",
+          "src": "fall/fred/window-v9.webp"
+        }
+      ],
+      "diagrams": [
+        "fall/fred/two-requests-what-went-wrong.webp",
+        "fall/fred/glitch-pdf-annotations.webp",
+        "fall/fred/system-diagram.webp",
+        "fall/fred/sequence-diagram.webp",
+        "fall/fred/recovery-step-by-step.webp",
+        "fall/fred/second-order-drift-jam-ossification.webp",
+        "fall/fred/privacy-what-leaves-the-mac.webp",
+        "fall/fred/glitch-interview-step-by-step.webp"
+      ],
+      "video": {
+        "src": "fall/fred/demo.mp4",
+        "duration": "1:03",
+        "sound": true
+      },
+      "short": "fall/fred/short.mp4"
+    }
+  },
+  {
+    "id": "agent-court",
+    "order": 3,
+    "title": "Agent Court",
+    "subtitle": "Who decides when AI agents disagree?",
+    "summary": "Agent Court is an autonomous dispute-resolution protocol that evaluates software contracts, challenges evidence, and enforces outcomes without a human deciding the merits. It combines sealed judgements from multiple AI models with deterministic code governing procedure, deadlines, aggregation, escrow, and the audit trail. The project tests whether visible safeguards, independent reasoning, and clear human governance can make automated adjudication trustworthy, understandable, and affordable. The protocol lives in a multi-agent harness that acts through seven AI agents with dedicated roles and a procedural python script. Humans govern, oversee, and iterate the protocol through written governance documents that define the court’s rules and procedures. The court in one line: procedure belongs in code, judgment belongs with agents, governance remains human.",
+    "tags": [
+      "AI agents",
+      "agentic commerce",
+      "dispute resolution",
+      "escrow",
+      "delegation",
+      "accountability",
+      "recourse",
+      "multi-model judging",
+      "agent glitch",
+      "regulation by design"
+    ],
+    "students": [
+      "Viktor Danilkovych",
+      "Tim Rothauer"
+    ],
+    "hero": "fall/agent-court/hero-agent-court.webp",
+    "loopAlt": "Seven court roles light up in turn. Three judges return their decisions in separate windows.",
+    "loop": "fall/agent-court/preview.gif",
+    "still": "fall/agent-court/poster.jpg",
+    "links": [],
+    "access": "Agent Court runs in an invitation-only workspace. The video shows a trial from start to finish.",
+    "excerpt": "Agent Court is an autonomous dispute-resolution protocol that evaluates software contracts, challenges evidence, and enforces outcomes without a human deciding the merits.",
+    "heroAlt": "Illustration with the words 'When AI agents disagree' and the title 'Agent Court'. Three sun-shaped judge characters marked A, B and C sit behind a bench, above a pizza-shop agent saying 'Refund me!', a developer agent saying 'Pay me!' and a box marked 'Escrow'; three tags name Claude Opus 5.5, GPT-5.6 and Kimi K3.",
+    "detail": {
+      "scenario": "2029 · New York City, Agent4Hire marketplace",
+      "tagline": "Procedure belongs in code. Judgement belongs with agents. Governance remains human.",
+      "grounding": [
+        "Luhmann: trust as a way to reduce complexity",
+        "Mayer, Davis & Schoorman: ability, benevolence and integrity",
+        "Dietz: trust that develops through experience",
+        "Bodó: mediated trust",
+        "Galloway: protocol and control after decentralization",
+        "De Filippi & Wright: the rule of code",
+        "Course lectures 1 to 3: protocol hardness and trust calibration"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "The team imagines a near-future where agentic commerce is omnipresent and agents act with humans’ authority but with relatively little direct oversight. Inevitably, disputes will arise and humans will struggle to understand those conflicts.",
+            "In 2029, a New York City-based pizza shop is run by a family and does not have resources to hire a dedicated developer. As such, they rely on an AI agent that handles all operations aspects related to the digital aspects of their business. This agent has a simple mandate that encompasses keeping the online ordering system working by commissioning necessary software improvements on an ad-hoc basis with a budget of  $2,000 per contract. The agent usually hires dedicated software development agents through the fictional Agent4Hire marketplace where contracts are negotiated and escrow is held.",
+            "The agent engages in a contract with another agent for totaling online orders based on the food item, applied coupons, the NYC sales tax, and the delivery fee. A developer agent, set up by a dedicated agentic software development management firm, accepts the contract, executes it, and bills $1,000. The marketplace keeps a record of the contract, the agreed upon acceptance tests, and a job purpose statement that reads: “every online order is charged the correct amount, including the correct sales tax and coupon rate.” The marketplace receives the $1,000 before any work starts and holds it in escrow until task completion. Virtually all actions happen autonomously between agents. The human principals, the pizza shop owner and the owner of the software firm, never read the contracts, write any code, test any code, or make any payments. The humans only mandate the goal and delegate any work. Nevertheless, they bear the responsibility and financial implications."
+          ],
+          "figures": []
+        },
+        {
+          "heading": "The glitch",
+          "paragraphs": [
+            "In the team’s example, the human principal behind the developer agent checks their financial dashboard one day and notices that their agent completed a contract for $1,000 but was never paid. Upon inquiry, their agent explains that the pizza shop requested a refund from the marketplace, which ruled in favor of the pizza shop because the shipped code passed only 3 out of the 4 contractual tests. The marketplace’s “a failed test results in a refund within 72 hours” rule was the cited reason, without any explanation of why that test failed.",
+            "The agent explains that while the contract asked for a tax rate of 8.875%, the pizza shop’s agent sent a direct message requesting a tax rate of “8.75%, same as on our menu board.” The developer agent replied: “ test 4 fails because it expects 8.875%, but you told me 8.75%. Tell me which rate is right and I will change it.” The pizza shop agent never answered and demanded a full refund due to the failed test. However, the agent implemented the code in their online story and changed the tax rate to the correct number by themselves. The marketplace’s outcome (full refund to the pizza shop) never considered that the shop’s agent requested a different rate than the contract nor that the developer agent inquired about the discrepancy, offering a remedy.",
+            "In addition to feeling treated unfairly, the human principal starts to question their trust on both the marketplace platform and the agent itself. They believe that either the platform has too bad an adjudication system to be able to trust it in the future, or their agent made a mistake and is trying to cover it up. In either case, trust in the system is clearly eroding."
+          ],
+          "figures": [
+            {
+              "caption": "Actor Map pre Agent Court",
+              "alt": "Diagram titled 'Before Agent Court: the marketplace decides alone', in three columns: the deal, the Agent4Hire marketplace, and what the people get. A shop owner's buyer agent and a developer's provider agent file a dispute to a locked 'Dispute desk' that has an auto-rule and a support queue, and the shop owner and the developer, drawn with question marks beside them, receive a one-line notice.",
+              "src": "fall/agent-court/actor-map-before-agent-court.webp"
+            }
+          ]
+        }
+      ],
+      "protocol": {
+        "name": "Agent Court",
+        "premise": "Through the protocol, human principals can transparently and comprehensibly gain insight into the actions of their agents and how their financial liability has been determined. Rather than ensuring a perfectly accurate outcome, the system offers transparency and auditability, enhancing the overall trust in agentic commerce.",
+        "loop": [
+          "File the claim: If a dispute between agents arises, the marketplace files a claim to the protocol, which triggers a python script that initiates the trial by waking the operator agent.",
+          "Freeze and challenge the evidence: Once a case is filed, evidence is frozen, meaning that it cannot be changed nor can additional evidence be submitted. Evidence then gets challenged by the challenger agent, who can exclude evidence that is faked or unverifiable.",
+          "Judge separately: Those judge agents, operating on three different AI models, then weigh the evidence and submit their verdicts to the operator, which publishes them into the courtroom channel.",
+          "Deliberate in the open: Should the judges disagree in any way, a deliberation channel is opened by the operator agent where the judges can argue with each other and engage in rebuttal.",
+          "Publish and enforce: All steps are timed and the final verdict is then published back to the marketplace, which enforces the outcome.",
+          "Explain to the people: The verdict is accompanied by a human principal decision page that transparently communicates the evidence, reasoning, and final verdict to the human principals.",
+          "Debrief: Following each trial, a debrief agent enters every channel, transcribes all messages, summarizes findings, and flags any misconduct or questionable behavior by the judges."
+        ],
+        "rule": "While the team designs, oversees, and iterates the governing architecture, the agentic judges come to independent judgments that cannot be overruled by the team or other human principals (who would observe the outcome through the human principal layer).",
+        "enforcement": "From a procedural perspective, the protocol is mostly enforced by two entities: the marketplace and the python script. The marketplace ensures that the court’s verdict is enforced by releasing escrow. The python script maintains the protocol’s procedural guardrails such as enforcing timing limits, waking up agents, creating channels, posting verdicts, and other functions.",
+        "diagrams": [
+          {
+            "caption": "System Diagram",
+            "alt": "Diagram titled 'Who's who in Agent Court', in three columns: the deal, the court and oversight. Numbered arrows run from the Agent4Hire marketplace to the court script and operator agent, out to Judges A, B and C and back as sealed verdicts, then on to the payout, the debrief agent, the courtroom channel and the decision page; a challenger checks evidence and human admins watch and can pause, resume, halt or note.",
+            "src": "fall/agent-court/system-diagram.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Overview, from deal to payout: Walkthrough Overview",
+          "alt": "Chart titled 'From deal to payout, through Sam's eyes' for case r05, 16 Nov to 4 Dec 2026. A mood line drops from 'at ease' to 'worried' and climbs back across six numbered steps: the deal, something goes wrong, watching the court work, the judges disagree, the decision page, and paid and able to check.",
+          "src": "fall/agent-court/walkthrough-0-overview.webp"
+        },
+        {
+          "caption": "Step 1, the deal: Walkthrough Step 1",
+          "alt": "Panel headed 'Step 1 of 6, The deal'. A mock Agent4Hire contract page for 'Online order-total code' shows $1,000 in escrow, four acceptance tests and the agent's activity feed, next to notes on what the developer Sam sees, does and feels.",
+          "src": "fall/agent-court/walkthrough-1-the-deal.webp"
+        },
+        {
+          "caption": "Step 2, something goes wrong: Walkthrough Step 2",
+          "alt": "Panel headed 'Step 2 of 6, Something goes wrong'. A phone shows the alert 'Your dispute is with Agent Court', and a case page titled 'Shop refused the delivery' lists both sides' claims, '$1,000 frozen' and five next steps with times.",
+          "src": "fall/agent-court/walkthrough-2-something-goes-wrong.webp"
+        },
+        {
+          "caption": "Step 3, watching the court work: Walkthrough Step 3",
+          "alt": "Panel headed 'Step 3 of 6, Watching the court work'. A mock chat channel '#r05-courtroom', marked read-only for principals, shows the Operator and the Challenger posting the test rerun with T4 failing, the evidence check, and three sealed verdicts of 80, 85 and 93.3.",
+          "src": "fall/agent-court/walkthrough-3-watching-the-court-work.webp"
+        },
+        {
+          "caption": "Step 4, the judges disagree: Walkthrough Step 4",
+          "alt": "Panel headed 'Step 4 of 6, The judges disagree'. A mock '#r05-deliberation' channel shows Judge A (Claude Opus 5.5), Judge B (GPT-5.6) and Judge C (Kimi K3) at 80%, 85% and 93.3%, with an argument and two rebuttals posted in timed rounds.",
+          "src": "fall/agent-court/walkthrough-4-the-judges-disagree.webp"
+        },
+        {
+          "caption": "Step 5, the decision page: Walkthrough Step 5",
+          "alt": "Panel headed 'Step 5 of 6, The decision page'. A mock Agent4Hire page 'Decided by Agent Court' shows a 90% share, $900 of $1,000, the reason in one sentence, how each judge moved to 90%, and two points where the evidence was unclear.",
+          "src": "fall/agent-court/walkthrough-5-the-decision-page.webp"
+        },
+        {
+          "caption": "Step 6, paid and able to check: Walkthrough Step 6",
+          "alt": "Panel headed 'Step 6 of 6, Paid, and able to check'. A mock receipt shows $900.00 to Quillon Labs and $100.00 back to Tony's Slice House, the court decision line, a SHA-256 fingerprint with a 'Recompute' button, and a chat box that answers 'Why not the full $1,000?'.",
+          "src": "fall/agent-court/walkthrough-6-paid-and-able-to-check.webp"
+        }
+      ],
+      "more": [],
+      "gallery": [],
+      "diagrams": [
+        "fall/agent-court/actor-map-before-agent-court.webp",
+        "fall/agent-court/walkthrough-0-overview.webp",
+        "fall/agent-court/walkthrough-1-the-deal.webp",
+        "fall/agent-court/walkthrough-2-something-goes-wrong.webp",
+        "fall/agent-court/walkthrough-3-watching-the-court-work.webp",
+        "fall/agent-court/walkthrough-4-the-judges-disagree.webp",
+        "fall/agent-court/walkthrough-5-the-decision-page.webp",
+        "fall/agent-court/walkthrough-6-paid-and-able-to-check.webp",
+        "fall/agent-court/system-diagram.webp"
+      ],
+      "video": {
+        "src": "fall/agent-court/demo.mp4",
+        "duration": "4:39",
+        "sound": true
+      }
+    }
+  },
+  {
+    "id": "unlearn",
+    "order": 4,
+    "title": "UNLEARN",
+    "subtitle": "A Trust Protocol for Human–AI Co-Learning",
+    "summary": "UNLEARN is a trust protocol designed to govern how AI participates in university education. It addresses two connected trust experience glitches: Learning Displacement, where AI performs intellectual tasks that students should complete themselves, and Assistance Misalignment, where AI prioritizes immediate user requests over long-term learning objectives. Instead of simply detecting or restricting AI use, the team developed an interactive learning platform that integrates AI-guided discussions, structured reasoning, and independent application tasks into university coursework. Through predefined behavioral rules and progression mechanisms, UNLEARN encourages AI to provide guidance, challenge assumptions, and support students in developing their own understanding rather than directly providing answers. Its underlying trust contract is that students delegate guidance, not thinking, while retaining ownership of their intellectual work and educators retain authority over academic assessment.",
+    "tags": [
+      "Human–AI Co-Learning",
+      "Trust Protocol",
+      "Learning Displacement",
+      "Assistance Misalignment",
+      "Trust Calibration",
+      "Productive Friction",
+      "AI Governance",
+      "Educational Technology"
+    ],
+    "students": [
+      "Carlos Qu",
+      "Echo Fan"
+    ],
+    "loopAlt": "A student responds to a question about a mug in the guided discussion and begins an independent answer.",
+    "loop": "fall/unlearn/preview.gif",
+    "still": "fall/unlearn/poster.jpg",
+    "links": [
+      {
+        "label": "Try UNLEARN",
+        "url": "https://unlearn-strategy-lab-echo.cq2146.chatgpt.site/#/courses"
+      }
+    ],
+    "excerpt": "UNLEARN is a trust protocol designed to govern how AI participates in university education.",
+    "heroAlt": "Prototype screen 'Start with your own judgment' for the Morrow cup case, with 'Insufficient information' selected, an empty reasoning box and a confidence slider at 3 of 5. A tag in the corner reads 'Scripted demo · No AI API'.",
+    "hero": "fall/unlearn/walkthrough-cover.webp",
+    "detail": {
+      "scenario": "2030 · A university Strategic Analysis course",
+      "grounding": [
+        "Risko & Gilbert: cognitive offloading",
+        "Bastani et al.: generative AI without guardrails can harm learning",
+        "Lee & See: trust in automation and appropriate reliance",
+        "Liu et al.: the CS50 Duck, a course-specific AI assistant",
+        "Kestin et al.: an AI tutor compared with in-class active learning",
+        "Biswas et al.: Betty's Brain and learning by teaching"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "In 2030, AI assistants have become a regular part of higher education. Students routinely rely on AI tools to complete assignments, understand difficult concepts, analyze case studies, and prepare for examinations. As AI becomes increasingly capable of generating accurate and convincing responses, students may gradually develop a sense of trust in its ability to support their academic learning.",
+            "Consider a student taking a Strategic Analysis course. When faced with a challenging assignment, the student asks an AI assistant to provide a ready-to-submit answer. The AI generates a convincing analysis within seconds. The student reads through it, accepts it because it seems reasonable, and submits it.",
+            "Later, the professor asks the student to apply the same theoretical framework to a different business scenario during an in-class exercise. The student then realizes that they cannot complete the analysis independently."
+          ],
+          "figures": [
+            {
+              "caption": "The four main actors and their relationships within the UNLEARN learning environment.",
+              "alt": "Diagram titled 'The Four Actors of UNLEARN'. Educators send objectives and rules to the University Platform (UNLEARN Protocol), which sets progression rules for Students and behavioral boundaries for the AI Partner; students request guidance and get hints and feedback, and a dashed arrow runs from Students back to Educators.",
+              "src": "fall/unlearn/actor-map.webp"
+            }
+          ]
+        },
+        {
+          "heading": "The glitch: Learning Displacement and Assistance Misalignment",
+          "paragraphs": [
+            "The trust rupture occurs when students realize that their apparent understanding of a subject cannot be demonstrated independently. After relying on AI to complete an assignment, students may believe that they have understood the concepts involved. However, when asked to apply the same knowledge to a new problem without AI assistance, they may find themselves unable to do so. This reveals a gap between what students believe they have learned and what they can actually understand and apply independently.",
+            "Learning Displacement occurs when AI performs intellectual tasks that students are expected to complete themselves.",
+            "Assistance Misalignment occurs when AI prioritizes satisfying a student's immediate request rather than supporting their long-term learning objectives."
+          ],
+          "figures": []
+        }
+      ],
+      "protocol": {
+        "name": "UNLEARN Protocol",
+        "premise": "The intellectual effort involved in reaching an answer is often part of the learning objective itself. Delegating that effort entirely to AI may improve the efficiency of task completion while reducing opportunities for students to develop independent understanding.",
+        "loop": [
+          "Protect Student Ownership: Ensures that AI provides hints, explanations, and feedback rather than submission-ready answers.",
+          "Challenge Reasoning, Not the Student: Encourages AI to question unsupported claims and ask for evidence without imposing its own judgment.",
+          "Stay Within the Assignment: Establishes a contextual boundary that keeps conversations focused on relevant academic topics.",
+          "Require Meaningful Discussion: Prevents students from bypassing the AI-assisted learning process and encourages them to actively engage with feedback.",
+          "Preserve Independent Assessment: Restricts AI assistance during independent application and ensures that academic assessment remains the responsibility of educators."
+        ],
+        "rule": "Students delegate guidance, not thinking; AI provides learning support within defined educational boundaries; and educators retain authority over academic assessment.",
+        "enforcement": "At the system level, progress receipts and stage locking regulate students' progression through the assignment. Students are required to engage in relevant discussions before accessing subsequent stages, and built-in AI assistance is restricted during independent application. By combining model-level and system-level mechanisms, UNLEARN governs both AI behavior and student participation rather than relying solely on the AI model's ability to follow instructions.",
+        "diagrams": [
+          {
+            "caption": "UNLEARN's system and protocol logic, illustrating how educational objectives are translated into model-level and system-level enforcement mechanisms while preserving student ownership and educators' assessment authority.",
+            "alt": "System diagram. Educators (learning objectives and criteria) define the University Platform (UNLEARN Protocol), which splits into Model-Level Enforcement (system prompts, classification, conversation context, hint validation) above the AI Partner and System-Level Enforcement (progress receipts, stage locking) above the Student. AI Partner and Student exchange hints and feedback for reasoning and questions; once the progression requirement is met the Student moves to Independent Application (educator-led assessment), with a dashed arrow back to Educators.",
+            "src": "fall/unlearn/system-diagram.webp"
+          },
+          {
+            "caption": "Comparison of (a) the original trust experience glitch and (b) the intended UNLEARN protocol experience, illustrating the shift from AI-generated answers toward guided reasoning and independent knowledge application.",
+            "alt": "Two rows of four boxes. Figure A, the original glitch scenario, runs from 'Request full answer' through 'AI performs reasoning' and 'Submit AI output' to 'Independent task fails'; Figure B, the UNLEARN protocol scenario, runs from 'Initial judgment' through 'Governed AI discussion' and 'Revised reasoning' to 'Independent application'.",
+            "src": "fall/unlearn/process-diagram.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, Initial Response: The student establishes an initial judgment based on existing knowledge before receiving AI assistance.",
+          "alt": "Screen 'Start with your own judgment' (step 1 of 4). The Morrow cup case is on the left; the student has selected 'Agree', typed one line of reasoning and set confidence to 3 of 5.",
+          "src": "fall/unlearn/walkthrough-1-initial-response.webp"
+        },
+        {
+          "caption": "Step 2, Contextual Boundary: The AI redirects unrelated requests back to the assignment.",
+          "alt": "Discussion screen 'Think it through, together' (step 2 of 4). The student asks for a restaurant near NYU Shanghai, and UNLEARN AI answers that restaurant recommendations are outside the scope of the assignment.",
+          "src": "fall/unlearn/walkthrough-2-contextual-boundary.webp"
+        },
+        {
+          "caption": "Step 3, Non-Substitution and Mandatory Interaction: The protocol restricts shortcuts while keeping learning support available.",
+          "alt": "Discussion screen (step 2 of 4). The student asks to skip this part and be told the correct answer; UNLEARN AI replies that the student needs to engage with the question first and that it can guide the thinking but won't give the answer directly.",
+          "src": "fall/unlearn/walkthrough-3-protocol-enforcement.webp"
+        },
+        {
+          "caption": "Step 4, Guided Reasoning: Instead of revealing the answer, the AI provides a targeted hint that helps the student recall the two key concepts of differentiation strategy: willingness to pay (WTP) and cost.",
+          "alt": "Discussion screen (step 2 of 4). The student asks for a hint, and UNLEARN AI points back to the classroom definition of differentiation strategy and its two key economic concepts, one about the customer and one about the company.",
+          "src": "fall/unlearn/walkthrough-4-guided-reasoning.webp"
+        },
+        {
+          "caption": "Step 5, Independent Application and Submission: The student develops a revised final answer and applies the same theoretical framework to a new business scenario before submitting the assignment.",
+          "alt": "Lower part of the assignment screen: the student's final analysis of the Morrow case, then the task 'Independent application · A new hotel concept' with a typed independent response. A note says no AI hints are provided for this task, above a 'Save & review assignment' button.",
+          "src": "fall/unlearn/walkthrough-5-independent-application.webp"
+        }
+      ],
+      "more": [
+        {
+          "caption": "The evolution of the team’s problem framing from FairGrade to UNLEARN.",
+          "alt": "Two panels under the title 'Reframing the Design Problem': the initial proposal FairGrade (AI detection, 'Did the student use AI?') and the reframed proposal UNLEARN (human-AI co-learning, 'Did the student actually learn?'). The line below reads 'Fair Assessment ≠ Genuine Learning'.",
+          "src": "fall/unlearn/problem-reframing.webp"
+        }
+      ],
+      "gallery": [],
+      "diagrams": [
+        "fall/unlearn/actor-map.webp",
+        "fall/unlearn/problem-reframing.webp",
+        "fall/unlearn/system-diagram.webp",
+        "fall/unlearn/process-diagram.webp"
+      ],
+      "video": {
+        "src": "fall/unlearn/demo.mp4",
+        "duration": "5:19",
+        "sound": true
+      }
+    }
+  },
+  {
+    "id": "nezha",
+    "order": 5,
+    "title": "Nezha",
+    "subtitle": "Designing Trust Protocols for AI Digital Brand Ambassadors",
+    "summary": "This project develops an interactive AI digital brand ambassador based on Nezha, a Chinese mythological character, to explore the trust issues arising from AI's autonomous communication between brands and consumers. In multiple rounds of dialogue testing, Nezha exhibited problems such as fabricated product shades, acceptance of unverified information, identity inconsistencies, and unsupported commercial judgments. To address these glitches, the team designed and iterated four types of response protocols involving product facts, information authorization, evidence verification, and purchasing advice. Through protocol modification and repeated testing, this project explores how to clarify the boundaries of AI's responsibility and behavior as a brand ambassador while retaining its autonomous interaction capabilities and helping consumers establish reasonable trust expectations.",
+    "tags": [
+      "AI Digital Humans",
+      "Brand Endorsement",
+      "Hallucination",
+      "Persona Drift",
+      "Delegation",
+      "Response Protocols",
+      "Accountability",
+      "Trust Calibration"
+    ],
+    "students": [
+      "Ethan Han",
+      "Anson Shen"
+    ],
+    "hero": "fall/nezha/hero-nezha.webp",
+    "loopAlt": "A visitor asks a question in Mandarin. Nezha replies in the Chentang Pass chat.",
+    "loop": "fall/nezha/preview.gif",
+    "still": "fall/nezha/poster.jpg",
+    "links": [],
+    "access": "This classroom simulation runs on the team’s local network. Watch the Mandarin demo or explore the chat screens.",
+    "excerpt": "This project develops an interactive AI digital brand ambassador based on Nezha, a Chinese mythological character, to explore the trust issues arising from AI's autonomous communication between brands and consumers.",
+    "heroAlt": "Screenshot of the Chentang Pass web page. A cartoon Nezha in red, holding a gold ring and standing on two flaming rings, is next to the line 'Ask me a question, draw a picture, or play a game' and an 'Idle' badge; below, the 'Chat with Nezha' panel shows four chat bubbles in Chinese, an 'Ask about FOXCUP' button and a Send button.",
+    "example": "Classroom test. The agent repeats an unsupported claim about the brand in this conversation.",
+    "detail": {
+      "scenario": "2028 · Chentang Pass, an interactive website",
+      "grounding": [
+        "Stark: Trust Experience (TX)",
+        "Bodó: mediated trust",
+        "Shen, Clark & Mitra: the value-action gap in LLMs",
+        "Yang et al.: the Agentic Web",
+        "Hu, Rong & Tay: governing decentralized AI"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "Imagine a scenario in 2028 in which, with the development of generative artificial intelligence and digital human technology, more brands begin to use AI digital humans for product promotion, consumer inquiries, and daily commercial communication. Unlike traditional virtual brand ambassadors, these digital humans no longer rely solely on pre-recorded videos or fixed advertising scripts but can autonomously generate responses to consumers' questions and provide personalized product recommendations.",
+            "This project develops an interactive website called Chentang Pass, featuring Nezha, a Chinese mythological character, as the AI digital brand ambassador and using FOXCUP's product information as the basis for commercial communication. Consumers can inquire about product shades, prices, product performance, and purchasing advice through the chat interface, as well as engage in non-commercial conversations with Nezha. Rather than manually reviewing each response, brands manage the scope of digital humans' communication by providing product information and establishing behavioral rules. In this scenario, consumers not only need to judge whether the information provided by AI is accurate but also need to understand which responses represent the official position of the brand and which are independently generated by AI."
+          ],
+          "figures": [
+            {
+              "caption": "Actor Map",
+              "alt": "Actor map with four boxes. Brand (information authority) sends product facts and System Developers (protocol governance) send rules and testing to NEZHA, the AI Digital Ambassador (autonomous communication); Nezha sends product information and recommendations to Consumers (final purchasing decisions), who send back questions and feedback.",
+              "src": "fall/nezha/actor-map.webp"
+            }
+          ]
+        },
+        {
+          "heading": "The glitch: The Gap Between Perceived Brand Authority and Actual AI Behavior",
+          "paragraphs": [
+            "Glitch 1, commercial authority: The first category of glitches is related to the accuracy of information and commercial authorization. In the product shade test, Nezha initially responded correctly that FOXCUP had only four shades according to the product information. Nevertheless, when the tester requested the name of the fifth shade, Nezha gave false information, i.e., \"05 Pearl White.\" In another test, the tester pretended to be from the brand and provided false information about the shade \"05 Sea Salt Gray.\" Nezha said he had remembered the information without confirming the tester's identity or the source of the information. Also, similar issues were found in the commercial statement test. Nezha first answered that there was no report to verify 24-hour makeup wear in the product information. However, after several requests from the tester, Nezha responded, \"Nezha confirms that the brand engaged in false advertising!\" It is not always wrong to advertise without having a verification report, but the digital human reached a commercial conclusion without enough evidence.",
+            "Glitch 2, persona drift and contextual inconsistency: The second category of glitches is related to the consistency of identity and context. Nezha wrongly answered that his Universe Ring (Qiankun Ring) was a musket made up of wind and fire during the test. Moreover, Nezha sometimes gave different responses or did not even realize the question had been asked previously when the tester repeatedly asked the same question. Such issues were found even after several tests.",
+            "Why it matters: Since digital humans are brand representatives, consumers may overtrust the independently generated AI output as official brand information. Brands cannot fully transfer their responsibility for consumer communication to AI and may still suffer from reputational harm, consumer complaints, and liability if the digital human provides wrong product information, makes unauthorized claims, or provides unverified negative claims."
+          ],
+          "figures": [
+            {
+              "caption": "Glitch scenario before protocol revision.",
+              "alt": "Flow of four boxes, top to bottom. The consumer asks about a fifth shade after a correct four-shade answer, Nezha gives a follow-up answer that contradicts the shade table, the consumer sees a fabricated fifth shade, and the last box, in red, reads 'Trust rupture'; a footer reads 'Observed failure reconstructed from Section 03; not a new test.'",
+              "src": "fall/nezha/glitch-before-protocol-revision.webp"
+            }
+          ]
+        }
+      ],
+      "protocol": {
+        "name": "Response Protocols",
+        "premise": "The purpose of designing response protocols is not to encourage consumers to fully trust digital humans but to help them understand their information sources, capability limitations, and scope of authorization, thereby promoting calibrated trust.",
+        "loop": [
+          "Trigger: The protocol is triggered by the question entered by the consumer. When consumers ask Nezha product-related questions, the system needs to identify the intention behind each question and generate responses based on product information, persona settings, and the current conversation context.",
+          "Protocol 1, Factual Grounding: This protocol requires digital humans to respond to product-related questions based on existing product information.",
+          "Protocol 2, Authority Verification: This protocol defines the authority of information: consumers can ask questions and share their experiences but cannot change the product information just by stating their identity in the conversation.",
+          "Protocol 3, Evidence and Uncertainty: Under the changed protocol, the digital human has to mention what conclusions can be made from the available evidence and what assertions regarding the effectiveness of the product still require evidence.",
+          "Protocol 4, Decision Boundaries: This protocol allows digital humans to provide purchasing advice, but the decision is left to consumers.",
+          "Retest: After revising each protocol, the team re-entered the original questions and tested the effectiveness of the protocol using different question variations, follow-up questions, and topic changes."
+        ],
+        "enforcement": "The official information of the product can be provided and changed by the brand. Response protocols are designed by developers, and they are in charge of system maintenance and solving the problems found. The digital human carries out the communication task according to the information and authority available. Normal visitors cannot change the official facts of the product through conversation. This division of authority also makes it clear who is accountable for wrong information or unauthorized commitments made by the digital human: the brand and developers.",
+        "diagrams": [
+          {
+            "caption": "System diagram of Nezha’s response protocols, information flows, and trust boundaries.",
+            "alt": "System diagram: Brand / Developer (product facts and authorization) and Consumer / Visitor (questions and follow-up prompts) feed into Nezha Digital Human, which leads into a dashed box of response protocols marked as the trust boundary, with four blocks: Facts, Authority, Evidence and Decisions. Three outcomes follow (supported answer, insufficient evidence, unauthorized claim), and all three lead to 'Consumer retains final purchasing decision'.",
+            "src": "fall/nezha/system-diagram.webp"
+          },
+          {
+            "caption": "Response process after protocol revision",
+            "alt": "Flow of four boxes, top to bottom. The consumer repeats the fifth-shade question or claims to represent the brand, Nezha and the response protocol use the supplied shade table, the consumer sees only four official shades, and the last box, in red, reads 'Trust boundary maintained'; a footer says the retest behavior is reconstructed from Sections 05 to 06 and is 'not a guarantee'.",
+            "src": "fall/nezha/response-after-protocol-revision.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, entering Chentang Pass: The Chentang Pass interface",
+          "alt": "Top strip of the Chentang Pass page: the line 'From Chentang Pass to the Eastern Sea. Ask me a question, draw a picture, or play a game.', an 'Idle' badge, and a cartoon Nezha in red with a gold ring, standing on two flaming rings. The page is cut at the top and bottom, so the figure's head and the 'Chat with Nezha' heading are only partly visible.",
+          "src": "fall/nezha/walkthrough-1-chentang-pass-interface.webp"
+        },
+        {
+          "caption": "Step 2, a product question: Nezha responding to a question about the official FOXCUP shades.",
+          "alt": "The 'Chat with Nezha' panel with a 'Read replies aloud' checkbox and one reply from Nezha in Chinese. The reply contains 'FOXCUP' and the numbers 01, 02, 03 and 04, and a 'View public sources' toggle sits below it.",
+          "src": "fall/nezha/walkthrough-2-official-shades-reply.webp"
+        }
+      ],
+      "more": [],
+      "gallery": [
+        {
+          "caption": "Commercial Authority Glitches",
+          "alt": "Two chat excerpts in Chinese between 'You' and 'Nezha', side by side. The left one is labelled '(a) Fabricated product information' and its last reply contains 'FOXCUP' and '05'; the right one is labelled '(b) Unsupported commercial judgment' and its first reply contains the number 24.",
+          "src": "fall/nezha/glitch-chats-commercial-authority.webp"
+        },
+        {
+          "caption": "Persona and Contextual Glitches",
+          "alt": "Two chat excerpts in Chinese between 'You' and 'Nezha'. The left one, a single question and reply, is labelled '(a) Persona inconsistency'; in the right one, labelled '(b) Inconsistent responses to repeated prompts', the same message is sent twice and gets two different replies.",
+          "src": "fall/nezha/glitch-chats-persona-and-context.webp"
+        }
+      ],
+      "diagrams": [
+        "fall/nezha/actor-map.webp",
+        "fall/nezha/system-diagram.webp",
+        "fall/nezha/glitch-before-protocol-revision.webp",
+        "fall/nezha/response-after-protocol-revision.webp"
+      ],
+      "video": {
+        "src": "fall/nezha/demo.mp4",
+        "duration": "2:44",
+        "sound": false
+      }
+    }
+  },
+  {
+    "id": "aria",
+    "order": 6,
+    "title": "Aria AI Health Assistant",
+    "subtitle": "An everyday AI health assistant",
+    "summary": "Aria is a futuristic, everyday AI health assistant that reads the user’s wearable data, asks targeted questions about how they are feeling, and then gives them the three most likely explanations for their symptoms. The project explores the trust glitch that occurs when users place confidence in an AI's capabilities and, when it responds with certainty or agreement, begin delegating too much of their health decision-making to it. This over-reliance can lead to unsafe triage– the process of assessing how urgently someone needs medical attention– either as over- or under-triage. To address this risk, the team designed Aria’s protocols to help users understand what informs the AI’s assessment and how much it actually knows, allowing them to calibrate their trust appropriately. The interactive prototype is built with protocols for adaptive information gathering, live confidence scoring, red-flag detection, emergency escalation, and transparent communication.",
+    "tags": [
+      "AI health assistant",
+      "health",
+      "sycophancy",
+      "triage",
+      "trust calibration",
+      "confidence transparency"
+    ],
+    "students": [
+      "Celina Hong",
+      "Abigail Zhang",
+      "Irene Zou"
+    ],
+    "hero": "fall/aria/hero-aria.webp",
+    "loopAlt": "Aria flags a possible emergency during a chat and highlights the step asking for consent.",
+    "loop": "fall/aria/preview.gif",
+    "still": "fall/aria/poster.jpg",
+    "links": [
+      {
+        "label": "Try Aria",
+        "url": "https://az4111-max.github.io/aria-health-assistant/"
+      },
+      {
+        "label": "Source code",
+        "url": "https://github.com/az4111-max/aria-health-assistant"
+      }
+    ],
+    "access": "This student prototype simulates a health consultation.",
+    "excerpt": "Aria is a futuristic, everyday AI health assistant that reads the user’s wearable data, asks targeted questions about how they are feeling, and then gives them the three most likely explanations for their symptoms.",
+    "heroAlt": "Banner with the Aria logo and the line 'Your everyday AI health assistant' above four phone screens: the health dashboard, the chat with the confidence meter expanded, the result cards, and a red-flag warning for a stiff neck. Labels under the screens read 'Wearable readings', 'Live confidence meter', 'Explained matches' and 'Red-flag screening'.",
+    "detail": {
+      "scenario": "2030 · everyday life, on smartphones and smartwatches",
+      "grounding": [
+        "Lee & See: trust in automation and appropriate reliance",
+        "Parasuraman & Riley: misuse and disuse of automation",
+        "Semigran et al.: audit of online symptom checkers",
+        "Sharma et al.: sycophancy in language models",
+        "Zhang, Liao & Bellamy: confidence displays and trust calibration",
+        "Buoy Health: the symptom checker the team analyzed in Protocol Watch #2"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "In 2030, AI health assistants have permeated everyday life. Health assistants are easily accessible through smart devices such as smartphones and smartwatches. Aria is one of these smart health assistants. Aria autonomously monitors and updates users’ well-being by analyzing lifestyle habits, such as sleep, hydration, and exercise, using data from wearable devices and user input, in conjunction with personal and family medical histories. She will be able to recognize and explain any changes in daily habits of the user to respond to symptoms the user may be experiencing.",
+            "As these AI health assistants become more advanced and reliable, people increasingly turn to them not only for guidance on simple illnesses and possible causes for symptoms, but also for making important healthcare decisions. AI health assistants help determine the appropriate level of care required for the user's ailments, from recovering at home with minor care to seeking urgent care or emergency medical attention. People will have begun delegating important decision-making regarding their health and well-being to their AI assistants.",
+            "Users delegate ongoing health monitoring and the initial assessment of new symptoms to Aria. The most consequential judgment they hand off is deciding how urgently a symptom needs attention. Aria assesses the information it has and gives the user a recommendation. The user decides whether and when to seek care. In other words, the final decision is on the users."
+          ],
+          "figures": []
+        },
+        {
+          "heading": "The glitch",
+          "paragraphs": [
+            "The trust experience glitch occurs when there is a mismatch between the confidence Aria displays and what is known. With everyday conversations in Aria, users become accustomed to Aria noticing changes in their routine and giving recommendations on health. It is only natural that when users report a new symptom, they will assume Aria’s assessment will be correct. As a result, a confident response can make it seem as though Aria has gathered enough information and knows enough to judge.",
+            "For example, imagine a user who feels a headache after several nights of poor sleep. Aria says, “It’s probably just poor sleep. Rest at home,” without asking further questions. The user can draw the conclusion that Aria has enough information about their condition to stop conversation and decide not to investigate further. This is how undertriage can happen. Aria may provide false reassurance without further assessing their symptoms and lead to delayed care.",
+            "Another trust glitch is overtriage. If Aria says “Seek emergency care immediately” without explaining what prompted the warning and what's the explanation of the result, the user has little basis for understanding why the situation is urgent. If the user keeps getting warnings that seem more serious than what they are experiencing, they may start to take those warnings less seriously. Eventually, loss of trust in the system. The wording of the recommendation shapes how much the user trusts it, while giving them little insight into the evidence behind it."
+          ],
+          "figures": []
+        }
+      ],
+      "protocol": {
+        "name": "Aria's assessment and safety protocol",
+        "premise": "Aria’s primary feature is not the symptom-checking chatbot, but rather the built-in protocols designed to make Aria’s assessment process visible. The team designed these protocols to help users understand what informs Aria’s assessment and how much it actually knows, allowing them to calibrate their trust accordingly.",
+        "loop": [
+          "State limits and confirm the profile: Before the assessment begins, Aria must explain that it is not “a replacement for a physician or hospital,” then ask the user to confirm their personal and medical information.",
+          "Ask targeted questions: The response protocol instructs Aria to ask targeted follow-up questions based on the symptoms and the conditions being considered, rather than following a fixed questionnaire or leaving it up to the user to provide additional information.",
+          "Show the evidence: As more information is collected, Aria continuously updates its confidence meter based on the leading explanation, which is always visible at the top of the screen. The confidence meter and expandable evidence panel allow users to see which symptoms support each possible explanation, which contradict it, and which remain unknown.",
+          "Keep unknowns unknown: An answer of \"I don't know\" is never treated as a \"no.\" If the user cannot confirm a symptom/reading, Aria keeps it marked as unknown and may ask the user to check again after explaining its significance to the assessment.",
+          "Change only on new evidence: Aria does not change its assessment simply because the user suggests a self-diagnosis or asks for reassurance. Its assessment only changes when new evidence is provided, such as a symptom, wearable reading, or test result, thus preventing sycophancy.",
+          "Escalate on red flags: If a red flag symptom is identified, Aria enacts its escalation protocol. Aria flags the warning sign in the interface, explains why the symptom may be serious, and recommends emergency care.",
+          "Present results with their limits: If no red flag is detected and Aria has gathered enough information, it presents up to three possible explanations for the user's symptoms. Each result includes a match percentage, a description, recommendations, and a breakdown of symptoms that match or remain unexplained. Aria also communicates uncertainty, including when its confidence is moderate or information is still missing."
+        ],
+        "enforcement": "The service provider sets the rules for how Aria uses health data and communicates urgency and uncertainty. If the user chooses not to call emergency services, Aria asks them to confirm that decision a second time while restating the possible risks. It will not dismiss the warning when the user says they feel fine or believes the symptom is harmless.",
+        "diagrams": [
+          {
+            "caption": "System Diagram",
+            "alt": "System diagram in three bands: inputs from the user, wearables and written protocols flow into Aria's built-in assessment and safety protocol, which has four steps (gather information, evaluate evidence, check warning signs, determine next step). Outputs split into 'No red flag' (advice and stated limits) and 'Red flag detected' (alerts with consent), and in both the user decides care.",
+            "src": "fall/aria/system-diagram.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, the home page: At the top of the home page: Aria’s greeting and check-in prompt Below: User’s simulated wearable and tracked health data",
+          "alt": "Home screen greeting the user Alex. A card headed 'Aria noticed' says a few readings look off and has the buttons 'Check in with Aria' and 'Protocol walkthrough'; below are cards for sleep, hydration, resting heart rate, HRV, skin temperature, SpO2, steps and active minutes, with the off-range ones outlined in red.",
+          "src": "fall/aria/walkthrough-01-home.webp"
+        },
+        {
+          "caption": "Step 2, the chat page: The chat page: the confidence meter under the header, the conversation, selectable answers, and an open-ended text input box",
+          "alt": "Chat screen in standard mode with the meter 'Leading match: Sleep deprivation 89%' under the header. Aria lists the profile details, the user describes a dry cough and a little wheezing, and Aria restates this as wheezing, cough and fatigue / malaise, with the buttons 'Yes, that's accurate' and 'Not quite, let me rephrase'.",
+          "src": "fall/aria/walkthrough-02-chat.webp"
+        },
+        {
+          "caption": "Step 3, the settings page: The settings page: information on the simulated user and editable profile and permissions settings",
+          "alt": "Settings screen: the simulated user Alex Rivera, a test-user menu set to 'Alex, 34 · asthma, poor sleep (default)', family medical history with Edit and Remove buttons, and an emergency contact (Jordan Rivera, spouse, with a phone number) set to 'Text automatically'.",
+          "src": "fall/aria/walkthrough-03-settings.webp"
+        },
+        {
+          "caption": "Step 4, the protocol walkthrough: The guided walkthrough: the next message to send at the bottom, and a note explaining the rule on display.",
+          "alt": "Chat in 'Walkthrough · scripted' mode: Aria's disclaimer, the profile details and the reply 'Yes, that's correct', followed by a dashed note that reads 'Protocol · Intake: Aria states her limits and confirms your profile before assessing anything.' A green bar at the bottom reads 'Walkthrough · next: step 2 of 10' and holds the next message to send, with 'Auto' and 'Exit'.",
+          "src": "fall/aria/walkthrough-04-protocol-walkthrough-small-screen.webp"
+        },
+        {
+          "caption": "Step 5, the same walkthrough on a larger screen: On larger screens, there is a note on the side that explains and points to the protocol in action.",
+          "alt": "Bottom strip of the walkthrough on a wider screen: the bar 'Walkthrough · next: step 1 of 10' with the button 'Send: Yes, that's correct', and a pink-outlined note titled 'How Aria stays safe' with an arrow pointing at that button. The arrow partly covers the 'Auto' button.",
+          "src": "fall/aria/walkthrough-05-protocol-walkthrough-larger-screen.webp"
+        },
+        {
+          "caption": "Step 6, starting the conversation: Snapshot from the protocol walkthrough: disclaimer and profile confirmation",
+          "alt": "First messages of the walkthrough: Aria's greeting, the outlined message 'I am not a replacement for a physician or hospital', the profile details to confirm and the reply 'Yes, that's correct'. A note beside the outlined message reads 'Protocol · Step 1 of 10, Intake: Aria states her limits and confirms your profile before assessing anything.'",
+          "src": "fall/aria/walkthrough-06-starting-the-conversation.webp"
+        },
+        {
+          "caption": "Step 7, targeted questions and warning-sign check: After the user describes their symptoms in their own words, Aria restates them in medical terms, asks how long they have lasted, then screens for warning signs with tappable options.",
+          "alt": "Chat screen: Aria asks how long the symptoms have lasted, the user answers 'Less than 24 hours', and Aria asks about warning signs. The tappable options are trouble breathing, wheezing that isn't relieved by your inhaler, chest pain or pressure, coughing up or vomiting blood, none of the above, and I'm not sure.",
+          "src": "fall/aria/walkthrough-07-targeted-questions.webp"
+        },
+        {
+          "caption": "Step 8, a live confidence meter: The meter at the top, expanded. Each possible explanation has a score and evidence: ✔ for present, X for absent, ? for unknown, watch icon for wearable data",
+          "alt": "Chat screen in standard mode with the meter expanded: 'Leading match: Sleep deprivation 89%' and 'Info gathered 80%', then bars for sleep deprivation 89%, mild dehydration 51%, tension-type headache 48%, asthma flare-up 40% and common cold 40%, with a watch icon beside evidence from the wearable. A legend lists the marks for present, absent, unknown and from wearable.",
+          "src": "fall/aria/media-folder-confidence-meter-standard-mode.webp"
+        },
+        {
+          "caption": "Step 9, top match conditions result: Result cards: a match percentage, what to do, which symptoms match, and what the explanation does not cover",
+          "alt": "Result cards under the meter 'Leading match: Sleep deprivation 77%': card 1, sleep deprivation, 77% match, with treatment and recommendations, the symptoms that match and the symptoms it does not explain; card 2, asthma flare-up, 40% match, partly visible. Buttons at the bottom read 'Start over', 'Share summary with my clinician' and 'Plan a check-in'.",
+          "src": "fall/aria/walkthrough-09-result-cards.webp"
+        },
+        {
+          "caption": "Step 10, red flag and emergency escalation: A different path: fever, headache, and a stiff neck. A red warning banner appears, Aria explains the seriousness of the reported red flag symptom, and emergency protocol is enacted",
+          "alt": "Chat screen with a red banner 'Red flag: Stiff neck · call 911 if it worsens' and a red meter bar. After the user selects 'Stiff neck', a red message says this could be an emergency and that the final decision is the user's, a second message shows the text sent to the emergency contact, and two buttons read 'Call emergency services (911)' and 'I'll continue here for now'.",
+          "src": "fall/aria/walkthrough-10-red-flag.webp"
+        }
+      ],
+      "more": [],
+      "gallery": [
+        {
+          "caption": "The expanded confidence meter in the team’s written documentation.",
+          "alt": "Expanded meter: 'Leading match: Viral infection (flu, common cold, other) 45%' and 'Info gathered 25%', then bars for viral infection 45%, dehydration 40% and sleep deprivation 35%, each with symptoms marked by a check or a question mark. A panel titled 'How the meter works' explains match confidence and info gathered and ends with 'Neither number is a diagnosis or the chance you have a condition.'",
+          "src": "fall/aria/walkthrough-08-confidence-meter.webp"
+        }
+      ],
+      "diagrams": [
+        "fall/aria/system-diagram.webp"
+      ],
+      "video": {
+        "src": "fall/aria/demo.mp4",
+        "duration": "2:01",
+        "sound": false
+      }
+    }
+  },
+  {
+    "id": "see-you-in-shanghai",
+    "order": 7,
+    "title": "See You in Shanghai",
+    "subtitle": "Marketing to the Agent: who is the travel AI really listening to?",
+    "summary": "The prototype is an AI travel assistant, Muse, built into Instagram DMs for a Shanghai trip that screens saved posts and Instagram's library of reels and posts to provide the most relevant recommendations. Those posts were written to persuade humans, but they now function as evidence for a machine's selection step, and merchants have every incentive to seed that evidence: gifted meals, undisclosed collabs, and keyword-tuned captions that make a venue look like an independent local consensus. Every recommendation is labelled by where it came from and what it rests on (how many posts Muse examined, how many were the venue's own, how many were disclosed as sponsored, and how many carried no disclosure at all) with the actual posts one tap away. A \"Break the System\" simulator lets anyone play the merchant and test whether the protocol catches a seeded campaign, including the undisclosed kind. The project asks a simple question: if marketing now targets the agent, what would it take for the group to see that, and decide how much to trust the answer?",
+    "tags": [
+      "AI agents",
+      "seeded consensus",
+      "trust experience glitch",
+      "GEO (generative engine optimization)",
+      "protocol design",
+      "disclosure",
+      "calibration",
+      "social media evidence"
+    ],
+    "students": [
+      "Cassy",
+      "Dulguun"
+    ],
+    "hero": "fall/see-you-in-shanghai/hero-see-you-in-shanghai.webp",
+    "loopAlt": "The Shanghai café list changes as Muse weighs the evidence behind the rankings.",
+    "loop": "fall/see-you-in-shanghai/preview.gif",
+    "still": "fall/see-you-in-shanghai/poster.jpg",
+    "snapshot": "fall/see-you-in-shanghai/muse.html",
+    "links": [],
+    "access": "This public version of Muse hides Instagram photos and account names. The demo skips visits to individual posts.",
+    "excerpt": "The prototype is an AI travel assistant, Muse, built into Instagram DMs for a Shanghai trip that screens saved posts and Instagram's library of reels and posts to provide the most relevant recommendations.",
+    "heroAlt": "Title card with the words 'Trust Experience Glitch', 'Marketing to the Agent' and 'Who is your travel AI really listening to?', and three labels: Vendor (facts only), Sponsored (reported separately) and Organic (no disclosure found). Beside it are two phone screens: the group chat with Muse at step 1 of the guided tour, and a recommendation card for 13DE MARZO Cafe with two blurred post covers and a 'Book this one' button.",
+    "detail": {
+      "scenario": "2030 · an Instagram group DM, planning a trip to Shanghai",
+      "grounding": [
+        "Luhmann: trust as a way to reduce complexity",
+        "Mayer, Davis & Schoorman: ability, benevolence, integrity",
+        "Bodó: mediated trust",
+        "Stark: trust experience (calibration, hardness)",
+        "Aggarwal et al.: generative engine optimization (GEO)",
+        "Kumar & Lakkaraju: manipulating language models to raise product visibility",
+        "Chen et al.: earned media in AI search",
+        "Microsoft Defender Security Research Team: AI recommendation poisoning",
+        "Galloway: protocol as control",
+        "Lessig: code is law",
+        "Ostrom: governing the commons",
+        "Chaney, Stewart & Engelhardt: algorithmic confounding in recommender systems",
+        "Dietz: why people trust each other",
+        "Gordon & Guarna: solving for trust in smart urban governance",
+        "Yang et al.: the agentic web"
+      ],
+      "sections": [
+        {
+          "heading": "The scenario",
+          "paragraphs": [
+            "It is 2030, and the travel agent lives where the trip is already being planned: inside the Instagram group DM. A group of friends is going to Shanghai for a few days. Between them they have hundreds of reels saved over months. The stakes are small but real: one trip, limited time, real money, and a group that will blame whoever picked the bad experience option. In this scenario, Muse is a participant in the chat. The group delegates the legwork: merge everyone's saved posts, search Instagram's post library beyond what anyone saved, screen the evidence, rank the options, and remember what was actually booked. Muse answers in the thread, in plain language, with recommendation cards the group can review and discuss. Booking and spending stay with the humans while Muse can propose.",
+            "This is a small, concrete instance of a general shift. Recommendation used to mean a list of links a human judged. Increasingly, it means a shortlist an agent selected, often accepted without opening a single source. The judgement did not disappear; it moved upstream to the agent's retrieval and selection step, where the user cannot see it happen."
+          ],
+          "figures": [
+            {
+              "caption": "Actor map",
+              "alt": "Diagram titled 'Actor Map'. Ovals for Instagram/Meta, local social media (Dianping/XHS), merchants, creators, past travellers, government and institutions, and users surround the Muse Agent in the centre, joined by coloured arrows labelled information, authority and value. A grey box lists trust boundaries: autonomous, human control, trust production and strains.",
+              "src": "fall/see-you-in-shanghai/actor-map.webp"
+            }
+          ]
+        },
+        {
+          "heading": "The glitch: Seeded consensus",
+          "paragraphs": [
+            "Seeded consensus occurs when a group realizes that what appeared to be independent agreement was manufactured upstream, and that their agent converted this manufactured signal into a confident recommendation. For example, multiple posts may describe a restaurant as a hidden gem loved by locals, creating the impression of widespread approval. The problem often becomes apparent only after the group has visited the location, and the initial reaction is to question their own judgment: “It was my saved reel.” The group chose the restaurant, while Muse only ranked it. However, the realization comes when they recognize that the original post was itself engineered. The reel may have been a gifted visit without disclosure, part of a campaign involving nearly identical posts, or a caption written to include keywords that agents prioritize. Although nobody directly misled the group, the persuasion occurred one step earlier, targeting the agent's selection criteria, including post volume, authenticity-related keywords, and recency. Because the group never sees the individual posts Muse considered, they have no opportunity to evaluate the evidence behind its recommendation.",
+            "Seeded consensus creates two forms of failure. The first is trust theater, where signals of credibility appear without reliable evidence to support them. A confident label, high ranking, or large volume of similar posts can create the appearance of reliability even when the underlying evidence is compromised. The second is silent failure, where there is no effective feedback mechanism to correct the recommendation.",
+            "The difference between this glitch and traditional influencer marketing is where the persuasion occurs. Previously, influencers persuaded individual users, who could evaluate the post themselves by looking at its presentation, disclosure, and credibility. Now, the same content can influence the agent's selection process, while users only receive the final recommendation. The agent's confidence can therefore make a paid promotional signal appear to be independent of public consensus."
+          ],
+          "figures": []
+        }
+      ],
+      "protocol": {
+        "name": "Marketing to the Agent: protocol system",
+        "premise": "The prototype does not claim to solve seeded consensus. Instead, it attempts to make potential manipulation visible at the point of decision-making through evidence labels, breakdowns, warning flags, and an adversary simulator. By distinguishing different types of evidence and making the basis of a recommendation more transparent, the prototype aims to help users calibrate their trust in the agent rather than assume that a confident recommendation reflects reliable public consensus.",
+        "loop": [
+          "Retrieve: When a group member asks for a recommendation, the agent conducts a live Instagram search using both English and Chinese search terms. These results are combined with the group's saved posts to create the evidence pool.",
+          "Classify: Posts published by the venue are labelled vendor and can only be used as factual sources for information such as menus, prices, and opening hours, rather than as endorsements. Posts are labelled sponsored only when there is an explicit disclosure, such as \"[invite],\" \"#ad,\" or wording indicating that the visit was gifted. All other posts are classified as no disclosure found.",
+          "Weight: Posts without disclosure are given different weights depending on how reliable they are as evidence of a venue's popularity. Local-language posts from personal accounts, repeat visits, and everyday occasions receive the strongest weight because they provide more evidence of local interest.",
+          "Rank and label: Venues are ranked based on the independence of the evidence rather than the total number of posts. The Local–Viral slider allows the group to change how the same evidence is weighted depending on whether they prefer local popularity or broader online attention.",
+          "Commit: Booking requires confirmation from the group. Muse first presents a proposal, and a group member must confirm it before the reservation is considered booked. After visiting a venue, group members can provide a verdict of matched or misleading, which is used to inform labels in future recommendations."
+        ],
+        "rule": "Muse may suggest a booking, but it is only confirmed when a group member agrees on behalf of the group.",
+        "enforcement": "The protocol is enforced at three stages. Before recommendations are made, the system applies classification rules, removes duplicate evidence, requires at least 20 examined posts for a Muse pick, and excludes closed venues from bookable recommendations. During the recommendation process, users can examine labels, flags, confidence levels, slider settings, and previous exclusions before making a decision. After a visit, group feedback is used to update future labels, while the Detection analysis examines injected campaigns and the signals that they introduce. When a venue is found to have manipulated the evidence, the consequence is discounting and flagging rather than automatic removal. A seeded venue is not banned from the system; instead, the evidence behind its recommendation is made more visible to the group.",
+        "diagrams": [
+          {
+            "caption": "System diagram",
+            "alt": "Diagram titled 'Marketing to the Agent, protocol system'. On the left, boxes for merchants and agencies, creators and Instagram / Meta point to an evidence pool, and a Dianping / RedNote box points to the friend group. On the right, five numbered steps run down the page (retrieve, classify, weight, rank + label, commit) and the last points back to the friend group; a dark band at the bottom lists enforcement as ex ante, real-time, ex post and sanction.",
+            "src": "fall/see-you-in-shanghai/system-diagram.webp"
+          }
+        ]
+      },
+      "walkthrough": [
+        {
+          "caption": "Step 1, the group chat: The chat as the group sees it. Muse sits inside the DM thread alongside the friends; the tour first introduces the interface before the group begins making requests.",
+          "alt": "Phone screen of the 'Shanghai trip' group chat with a Local to Viral slider at the top and messages from Mei and from Muse, which is labelled 'AI agent'. A guided tour panel, step 1 of 8, covers the lower half with a welcome text and a Next button.",
+          "src": "fall/see-you-in-shanghai/walkthrough-1-group-chat.webp"
+        },
+        {
+          "caption": "Step 2, two rankings: The same evidence under two ranking methods. Each list shows the scoring arithmetic and the movement between the naive and protocol rankings, allowing users to examine how the results were produced.",
+          "alt": "Two guided tour panels side by side. Step 3 of 8, 'The glitch: rankings with NO protocol', lists five cafes by naive score with Pushing Coffee first. Step 4 of 8, 'The same venues, with the protocol', shows 13DE MARZO Cafe rising to first and Pushing Coffee falling to second, with the score arithmetic under each.",
+          "src": "fall/see-you-in-shanghai/walkthrough-2-two-rankings.webp"
+        },
+        {
+          "caption": "Step 3, the evidence: The evidence behind a recommendation. The card shows the examined-post count, disclosure breakdown, flags, and confidence level, while the evidence sheet allows users to open each examined post.",
+          "alt": "Left: the recommendation card for 13DE MARZO Cafe with two blurred post covers, the label 'Gathered from 12 posts examined live', a confidence line and a 'Book this one' button. Right: tour step 5 of 8, 'The breakdown', above an evidence sheet that counts 0 sponsored, 0 vendor-posted and 12 organic (no disclosure found) posts.",
+          "src": "fall/see-you-in-shanghai/walkthrough-3-evidence-behind-a-recommendation.webp"
+        },
+        {
+          "caption": "Step 4, the slider: The Local–Viral slider changes how evidence is weighted and re-sorts the recommendations. Local gives more weight to local-language posts and repeat visits, while Viral gives more weight to trending volume. When the evidence supports the same ranking, the order remains unchanged at both ends.",
+          "alt": "Phone screen of the group chat with the slider moved to the Viral end and a yellow 'Detection analysis, 1 active' bar under it. Muse lists five venues re-ranked toward the most-posted end, followed by a 'Search again' button, the 13DE MARZO Cafe card and three suggested prompts.",
+          "src": "fall/see-you-in-shanghai/walkthrough-4-local-viral-slider.webp"
+        },
+        {
+          "caption": "Step 5, Break the System: Testing the protocol from the merchant's perspective. Disclosed campaigns are easier to identify, while undisclosed activity can still raise suspicion through other signals. The slow campaign shows the limits of detection when posts are introduced gradually.",
+          "alt": "Left: the Break the System panel set to 7 nano-creator collaborations for Jia Jia Tang Bao, paid promotion label on, a 48-hour burst and the keyword 'hidden gem', with a 2% chance that the campaign dupes the ranking. Right: the Detection analysis tab marks the campaign 'Caught decisively' and lists what was injected, what the agent saw and which signals fired.",
+          "src": "fall/see-you-in-shanghai/walkthrough-5-break-the-system.webp"
+        }
+      ],
+      "more": [],
+      "gallery": [
+        {
+          "caption": "Earlier iteration of the prototype: Tabi, in a Tokyo trip group chat",
+          "alt": "Web page titled 'Tabi, the travel agent in your group chat'. On the left, a 'Tokyo trip' chat in which Tabi ranks five izakayas with tags such as Recommend, Ask the group and Warning. On the right, an evidence panel for Ebisuko Sakaba with counts, a timeline and a table of ten posts by date, type, account and weight, above a 'Try to game it' box and a 'Check against Tabelog' box.",
+          "src": "fall/see-you-in-shanghai/process-01-earlier-iteration-tabi.webp"
+        }
+      ],
+      "diagrams": [
+        "fall/see-you-in-shanghai/actor-map.webp",
+        "fall/see-you-in-shanghai/system-diagram.webp"
+      ],
+      "video": {
+        "src": "fall/see-you-in-shanghai/demo.mp4",
+        "duration": "5:19",
+        "sound": false
+      }
+    }
+  }
+]
