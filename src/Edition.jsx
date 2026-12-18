@@ -56,7 +56,7 @@ function Course() {
     <div><h2>What is TXG?</h2><p>{course.TXG}</p>
       <p className="ed-gap">{course.TXG2}</p>
     </div>
-    <div><h2>Final project prompt</h2><p>{course.BRIEF}</p>
+    <div><h2>Final Project</h2><p>{course.BRIEF}</p>
       <button className="ed-questions" aria-expanded={questions} aria-controls="ed-prompts" onClick={()=>expand(!questions)}>{questions?'Close questions':'Four guiding questions'} <Icon name={questions?'less':'more'} size={16}/></button>
     </div>
     <ol id="ed-prompts" hidden={!questions}>{course.QUESTIONS.map(([key,t])=><li key={key}><h3>{key}</h3><p>{t}</p></li>)}</ol>
@@ -71,7 +71,10 @@ function Card({p,open,toggle,playing}) {
     </a>
     <div className="ed-info">
       <div className="ed-title"><h3><a href={url}>{p.title}</a></h3></div>
-      <Credits p={p}/>
+      <div className="ed-byline">
+        <p className="ed-subtitle">{p.subtitle}</p>
+        <Credits p={p}/>
+      </div>
       <Tags tags={open?p.tags:featured[p.id].map(n=>p.tags[n]).filter(Boolean)}/>
       <p className="ed-excerpt" id={'text-'+p.id}>{open?p.summary:p.excerpt}</p>
       <div className="ed-actions">
@@ -317,9 +320,10 @@ function Detail({p,show:display}) {
     <div className="ed-hero">
       <p className="ed-kicker">Fall 2026 {d.scenario&&<><span>/</span> {d.scenario}</>}</p>
       <h1 tabIndex="-1">{p.title}</h1>
-      <p className="ed-tagline">{d.tagline||p.subtitle}</p>
+      <p className="ed-tagline">{p.subtitle}</p>
       <Credits p={p}/>
       <Prototype p={p} diagrams={diagrams} show={show}/>
+      {d.tagline&&<p className="ed-example">{d.tagline}</p>}
       {p.example&&<p className="ed-example">{p.example}</p>}
       <button className="ed-art" aria-label={'Enlarge '+p.title+' cover image'} aria-description={heroAlt(p)} onClick={()=>show({src:p.hero,caption:p.title,alt:heroAlt(p)})}>
         <img src={src(p.hero)} alt={heroAlt(p)}/>

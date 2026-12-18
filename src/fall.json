@@ -173,7 +173,7 @@
     "id": "fred",
     "order": 2,
     "title": "Fred",
-    "subtitle": "Fred saves the original, so the user can get it back without losing the rest of the edit.",
+    "subtitle": "The AI Counter Agent",
     "summary": "Someone who asks an AI to organize their footage would probably open a couple of folders to see how it sorted everything. They are unlikely to count how many takes there were before and after, so if the AI got rid of one they might only find out when the editor asked for it. The team built Fred, a Mac app that works alongside Claude Code or Codex, to save local copies as the agent works, show the user what changed and let them put an individual file back. In the browser demo, visitors try it as the person responsible for sending the footage to the editor. Fred saves the original, so the user can get it back without losing the rest of the edit. The user still has to decide whether the footage is ready to send.",
     "tags": [
       "File recovery",
@@ -746,7 +746,7 @@
     "id": "nezha",
     "order": 5,
     "title": "Nezha",
-    "subtitle": "Designing Trust Protocols for AI Digital Brand Ambassadors",
+    "subtitle": "A Trustworthy AI Ambassador?",
     "summary": "This project develops an interactive AI digital brand ambassador based on Nezha, a Chinese mythological character, to explore the trust issues arising from AI's autonomous communication between brands and consumers. In multiple rounds of dialogue testing, Nezha exhibited problems such as fabricated product shades, acceptance of unverified information, identity inconsistencies, and unsupported commercial judgments. To address these glitches, the team designed and iterated four types of response protocols involving product facts, information authorization, evidence verification, and purchasing advice. Through protocol modification and repeated testing, this project explores how to clarify the boundaries of AI's responsibility and behavior as a brand ambassador while retaining its autonomous interaction capabilities and helping consumers establish reasonable trust expectations.",
     "tags": [
       "AI Digital Humans",
@@ -890,7 +890,7 @@
     ],
     "students": [
       "Celina Hong",
-      "Abigail Zhang",
+      "Abi Zhang",
       "Irene Zou"
     ],
     "hero": "fall/aria/hero-aria.webp",
@@ -1048,8 +1048,8 @@
       "social media evidence"
     ],
     "students": [
-      "Cassy",
-      "Dulguun"
+      "Cassy Hu",
+      "Dulguun Erdenesaikhan"
     ],
     "hero": "fall/see-you-in-shanghai/hero-see-you-in-shanghai.webp",
     "loopAlt": "The Shanghai café list changes as Muse weighs the evidence behind the rankings.",
