@@ -174,7 +174,7 @@
     "order": 2,
     "title": "Fred",
     "subtitle": "The AI Counter Agent",
-    "summary": "Someone who asks an AI to organize their footage would probably open a couple of folders to see how it sorted everything. They are unlikely to count how many takes there were before and after, so if the AI got rid of one they might only find out when the editor asked for it. The team built Fred, a Mac app that works alongside Claude Code or Codex, to save local copies as the agent works, show the user what changed and let them put an individual file back. In the browser demo, visitors try it as the person responsible for sending the footage to the editor. Fred saves the original, so the user can get it back without losing the rest of the edit. The user still has to decide whether the footage is ready to send.",
+    "summary": "Fred is a safety net for people who hand file work to AI agents like Claude Code and Codex. It runs quietly on your Mac and keeps your files safe by snapshotting them before the AI changes anything. Afterward, it tells you in plain words what changed and what nobody checked. If the AI deleted or overwrote something you needed, one click puts it back. In the browser demo, you ask the AI to trim ten seconds from the start of an interview. It reports that the clip now starts ten seconds later. Would you send it to the editor? Two days later, the editor tells you the interview has no sound. Fred lets you restore just that clip without losing the rest of your edits. You still decide when the footage is ready to send.",
     "tags": [
       "File recovery",
       "AI Counter-agent",
@@ -200,7 +200,7 @@
         "url": "https://www.melboonchan.com/fred"
       }
     ],
-    "excerpt": "The team built Fred, a Mac app that works alongside Claude Code or Codex, to save local copies as the agent works, show the user what changed and let them put an individual file back.",
+    "excerpt": "Fred is a safety net for people who hand file work to AI agents like Claude Code and Codex. It runs quietly on your Mac and keeps your files safe by snapshotting them before the AI changes anything.",
     "heroAlt": "Dark title card. On the left, the Fred shield logo, the name Fred and the lines 'Let your AI work freely. See every change. Undo any mistake.' On the right, an AI Assistant message 'Done! Shoot67 is organized into scene folders.' above the Fred window, which lists 3 files to check with a highlighted Put back button beside Shoot67_S04_T02.mov.",
     "detail": {
       "scenario": "2030 · Northwind Studio, a fictional production studio",
