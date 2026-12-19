@@ -50,8 +50,9 @@ function Credits({p}) {
 function Course() {
   const [questions,expand]=useState(false)
   return <section className="ed-intro ed-frame" aria-label="About the course">
-    <div><h2>What is TXD?</h2><p>{course.TXD}</p>
+    <div><h2>What is TXD?</h2>
       <p className="ed-autonomy">{course.autonomy}</p>
+      <p>{course.TXD}</p>
     </div>
     <div><h2>What is TXG?</h2><p>{course.TXG}</p></div>
     <div><h2>Final Project</h2><p>{course.BRIEF}</p>
